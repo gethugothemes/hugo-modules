@@ -56,10 +56,10 @@
 --------------------------------------------------------------------------------
 title: "{{ $home.Title | default "Home" }}"
 url: {{ $homeUrl }}
-{{ with $home.Params.description }}description: {{ . }}
+{{ with $home.Description }}description: {{ . }}
 {{ end -}}
 --------------------------------------------------------------------------------
-{{ if $home.RawContent }}{{ $home.RawContent }}{{ else }}{{ $home.Params.description }}{{ end }}
+{{ if $home.RawContent }}{{ $home.RawContent }}{{ else }}{{ $home.Description }}{{ end }}
 {{- end }}
 
 {{- /* Standalone section pages (top-level sections with no pages at any depth) */ -}}
@@ -74,10 +74,10 @@ url: {{ $homeUrl }}
 --------------------------------------------------------------------------------
 title: "{{ .Title }}"
 url: {{ $url }}
-{{ with .Params.description }}description: {{ . }}
+{{ with .Description }}description: {{ . }}
 {{ end -}}
 --------------------------------------------------------------------------------
-{{ if .RawContent }}{{ .RawContent }}{{ else }}{{ .Params.description }}{{ end }}
+{{ if .RawContent }}{{ .RawContent }}{{ else }}{{ .Description }}{{ end }}
 {{- end }}
 {{- end }}
 {{- end }}
@@ -95,7 +95,7 @@ title: "{{ .Title }}"
 url: {{ $url }}
 {{ with .Date }}date: "{{ .Format "2006-01-02" }}"
 {{ end -}}
-{{ with .Params.description }}description: {{ . }}
+{{ with .Description }}description: {{ . }}
 {{ end -}}
 --------------------------------------------------------------------------------
 {{ if .RawContent }}{{ .RawContent }}{{ else }}{{ .Summary | plainify }}{{ end }}
@@ -115,10 +115,10 @@ url: {{ $url }}
 --------------------------------------------------------------------------------
 title: "{{ .Title }}"
 url: {{ $sectionUrl }}
-{{ with .Params.description }}description: {{ . }}
+{{ with .Description }}description: {{ . }}
 {{ end -}}
 --------------------------------------------------------------------------------
-{{ if .RawContent }}{{ .RawContent }}{{ else }}{{ .Params.description }}{{ end }}
+{{ if .RawContent }}{{ .RawContent }}{{ else }}{{ .Description }}{{ end }}
 {{- end }}
 
 {{- /* All nested pages recursively */ -}}
@@ -134,7 +134,7 @@ title: "{{ .Title }}"
 url: {{ $url }}
 {{ with .Date }}date: "{{ .Format "2006-01-02" }}"
 {{ end -}}
-{{ with .Params.description }}description: {{ . }}
+{{ with .Description }}description: {{ . }}
 {{ end -}}
 --------------------------------------------------------------------------------
 {{ if .RawContent }}{{ .RawContent }}{{ else }}{{ .Summary | plainify }}{{ end }}
@@ -156,10 +156,10 @@ url: {{ $url }}
 --------------------------------------------------------------------------------
 title: "{{ $taxPage.Title | default ($taxonomyName | humanize) }}"
 url: {{ $taxUrl }}
-{{ with $taxPage.Params.description }}description: {{ . }}
+{{ with $taxPage.Description }}description: {{ . }}
 {{ end -}}
 --------------------------------------------------------------------------------
-{{ if $taxPage.RawContent }}{{ $taxPage.RawContent }}{{ else }}{{ $taxPage.Params.description }}{{ end }}
+{{ if $taxPage.RawContent }}{{ $taxPage.RawContent }}{{ else }}{{ $taxPage.Description }}{{ end }}
 {{- range $termName, $weightedPages := $taxonomy }}
 {{- $termPage := site.GetPage (printf "%s/%s" $taxonomyName $termName) }}
 {{- if $termPage }}
@@ -171,10 +171,10 @@ url: {{ $taxUrl }}
 --------------------------------------------------------------------------------
 title: "{{ $termPage.Title | default $termName }}"
 url: {{ $termUrl }}
-{{ with $termPage.Params.description }}description: {{ . }}
+{{ with $termPage.Description }}description: {{ . }}
 {{ end -}}
 --------------------------------------------------------------------------------
-{{ if $termPage.RawContent }}{{ $termPage.RawContent }}{{ else }}{{ $termPage.Params.description }}{{ end }}
+{{ if $termPage.RawContent }}{{ $termPage.RawContent }}{{ else }}{{ $termPage.Description }}{{ end }}
 {{- end }}
 {{- end }}
 {{- end }}
