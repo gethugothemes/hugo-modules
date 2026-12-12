@@ -1,6 +1,6 @@
 # {{ .Title }}
-{{ with .Params.description }}
+{{ with .Description }}
 > {{ . }}
 {{- end }}
 
-{{ if .RawContent }}{{ .RawContent }}{{ else }}{{ .Params.description }}{{ end }}
+{{ if .RawContent }}{{ .RawContent }}{{ else }}{{ .Description }}{{ end }}

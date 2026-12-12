@@ -11,8 +11,8 @@
 {{ if .Params.meta_title }}
   {{ $title = .Params.meta_title }}
   <!-- checking page title -->
-{{ else if .Params.title }}
-  {{ $title = .Params.title }}
+{{ else if .Title }}
+  {{ $title = .Title }}
 {{ end }}
 
 
@@ -21,8 +21,8 @@
 {{ if .Params.meta_description }}
   {{ $description = .Params.meta_description }}
   <!-- checking page description -->
-{{ else if .Params.description }}
-  {{ $description = .Params.description }}
+{{ else if .Description }}
+  {{ $description = .Description }}
   <!-- checking page description -->
 {{ else if site.Params.metadata.description }}
   {{ $description = site.Params.metadata.description }}
