@@ -1,0 +1,22 @@
+{{- with site.Params.a7s -}}
+  {{- if and .enable .site_key -}}
+    {{- $scriptURL := default "https://a7s.ai/js/a7s-privacy.js" .script_url -}}
+    {{- $urlPrivacy := "standard" -}}
+    {{- if isset . "url_privacy" -}}
+      {{- $urlPrivacy = .url_privacy -}}
+    {{- end -}}
+    <script
+      defer
+      data-site="{{ .site_key }}"
+      {{- with $urlPrivacy }} data-url-privacy="{{ . }}"{{ end }}
+      {{- with .api }} data-api="{{ . }}"{{ end }}
+      {{- if .cookieless }} data-cookieless{{ end }}
+      {{- if .outbound_links }} data-outbound-links{{ end }}
+      {{- if .file_downloads }} data-file-downloads{{ end }}
+      {{- if .scroll_depth }} data-scroll-depth{{ end }}
+      {{- if .hash_routing }} data-hash-routing{{ end }}
+      {{- if .form_submissions }} data-form-submissions{{ end }}
+      referrerpolicy="no-referrer"
+      src="{{ $scriptURL }}"></script>
+  {{- end -}}
+{{- end -}}
