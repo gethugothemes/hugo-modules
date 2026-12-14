@@ -39,6 +39,7 @@ Explore our 30+ Hugo modules and use them for your own projects for free. Check 
   * [Plausible Analytics](https://github.com/gethugothemes/hugo-modules/tree/master/seo-tools/plausible-analytics)
   * [Counter Analytics](https://github.com/gethugothemes/hugo-modules/tree/master/seo-tools/counter-analytics)
   * [Baidu Analytics](https://github.com/gethugothemes/hugo-modules/tree/master/seo-tools/baidu-analytics)
+  * [A7s Analytics](https://github.com/gethugothemes/hugo-modules/tree/master/seo-tools/a7s-analytics)
 
 * [Shortcodes](https://github.com/gethugothemes/hugo-modules/tree/master/shortcodes)
   * [Button](https://github.com/gethugothemes/hugo-modules/tree/master/shortcodes/button)
